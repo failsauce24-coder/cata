@@ -13,7 +13,7 @@ which rules a change must obey.
 
 Do not report a security problem in a public issue. Read [SECURITY.md](SECURITY.md).
 
-**Do you have a Catalyst 200 or a CX model, or a different firmware?** Your report is very useful. Tell
+**Do you have a different Catalyst model or firmware?** Your report is very useful. Tell
 us what Cata shows and what the amp does. Make a copy of your presets before you test (see
 [docs/user-guide.md](docs/user-guide.md#files)).
 

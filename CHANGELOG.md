@@ -20,8 +20,9 @@ This file records the important changes to Cata. The format follows
 ### Changed
 
 - Cata is now tested on the Catalyst 100 with firmware 2.02. Users confirmed that it works, so the page
-  no longer shows **Not tested** and the warning for this amp. The docs tell that the Catalyst CX 60
-  and CX 100 very likely work, because they answer as the Catalyst 60 and 100.
+  no longer shows **Not tested** and the warning for this amp.
+- The page and the docs tell that Cata is for the Line 6 Catalyst amps, and that it is tested only on
+  the Catalyst 60 and the Catalyst 100.
 
 ### Fixed
 

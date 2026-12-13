@@ -439,8 +439,8 @@ export function App() {
 
 				<footer class="foot">
 					<span>
-						Cata · unofficial editor for the {TESTED.models.join(" and the ")} · tested with firmware{" "}
-						{TESTED.firmware} · not from Line 6
+						Cata · unofficial editor for the Catalyst amps · tested on the {TESTED.models.join(" and the ")}{" "}
+						with firmware {TESTED.firmware} · not from Line 6
 					</span>
 					<div class="foot-links">
 						<button class="linkbtn" type="button" onClick={showWelcome}>

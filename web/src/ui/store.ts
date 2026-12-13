@@ -586,13 +586,10 @@ export function untested(snap: Snapshot): string | null {
 	if (!info || info.tested) return null;
 	const tested = `${TESTED.models.join(" and the ")} with firmware ${TESTED.firmware}`;
 	const firmware = info.firmware ?? "of an unknown version";
-	if (!info.model)
-		return `This amp did not say it is a Catalyst 60, 100 or 200. Cata was tested only on the ${tested}.`;
+	if (!info.model) return `This amp did not say which Catalyst it is. Cata was tested only on the ${tested}.`;
 	if (!TESTED.models.some((model) => model === info.name)) {
-		// The Catalyst 200 has the same MIDI table as the 60 and 100, so the tables should fit it.
-		return info.firmware === TESTED.firmware
-			? `This is a ${info.name}. Cata was tested only on the ${tested}. The ${info.name} has the same MIDI table, so Cata should work.`
-			: `This is a ${info.name} with firmware ${firmware}. Cata was tested only on the ${tested}.`;
+		const other = info.firmware === TESTED.firmware ? "" : ` with firmware ${firmware}`;
+		return `This is a ${info.name}${other}. Cata was tested only on the ${tested}.`;
 	}
 	return `This amp has firmware ${firmware}. Cata was tested only on the ${tested}.`;
 }

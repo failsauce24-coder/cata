@@ -8,14 +8,14 @@ web
 
 ## Users
 
-- **Primary**: Line 6 Catalyst 60 and Catalyst 100 guitar amp owners of all skill levels — from beginners learning what amp voicings and effects do, to experienced players sculpting 12-preset setlists and tweaking tones live.
+- **Primary**: Line 6 Catalyst guitar amp owners of all skill levels — from beginners learning what amp voicings and effects do, to experienced players sculpting 12-preset setlists and tweaking tones live.
 - **Two equal operating scenes**:
   - **Desktop at home** (USB MIDI in Chrome/Edge, mixed room lighting): building tones, comparing effects, organizing 12 amp slots and a browser preset library, importing/exporting Catalyst Edit files.
   - **Phone (or tablet, or a second computer) as a remote while playing or rehearsing** (paired over local Wi-Fi WebRTC with the main device, standing/sitting with guitar in hand, sometimes in dim rooms): fast one-handed EQ tweaks, toggling boost/effects, switching presets, and checking signal-chain status.
 
 ## Product Purpose
 
-Cata is an unofficial, install-free browser editor and wireless remote for the Line 6 Catalyst 60 and Catalyst 100 guitar amps (firmware 2.02). It exposes every amp and deep parameter in plain musical language, keeps unsaved edits as recoverable drafts with clear diffs before flashing hardware memory, and lets any second device with a browser on the same Wi-Fi (usually a phone) control the entire rig without installing an app or creating an account.
+Cata is an unofficial, install-free browser editor and wireless remote for the Line 6 Catalyst guitar amps (firmware 2.02, tested on the Catalyst 60 and Catalyst 100). It exposes every amp and deep parameter in plain musical language, keeps unsaved edits as recoverable drafts with clear diffs before flashing hardware memory, and lets any second device with a browser on the same Wi-Fi (usually a phone) control the entire rig without installing an app or creating an account.
 
 Success means a guitarist can connect or pair in seconds, dial tones effortlessly on either desktop or phone without fighting the UI, understand what each control does musically, and commit presets to amp flash with full confidence.
 
