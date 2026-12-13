@@ -56,6 +56,9 @@ A device can have one of two roles:
 
 We test the remote in the browsers in the table. Other modern browsers should also operate.
 
+A computer can run Windows, macOS or Linux. Line 6 makes no Catalyst Edit for Linux, so on Linux Cata
+lets you edit the amp (see [Linux](docs/user-guide.md#linux)).
+
 ## Supported amps
 
 Cata supports firmware 2.02. If your amp has an earlier firmware, update it as Line 6 tells you.

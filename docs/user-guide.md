@@ -5,6 +5,7 @@ This guide tells you how to use Cata with a Line 6 Catalyst 60, 100 or 200.
 - [Before you start](#before-you-start)
 - [Try the demo amp](#try-the-demo-amp)
 - [Connect the amp](#connect-the-amp)
+- [Linux](#linux)
 - [Change the sound](#change-the-sound)
 - [Presets and drafts](#presets-and-drafts)
 - [Library](#library)
@@ -67,6 +68,43 @@ then shows a warning. Cata can then show or send wrong values. Make a copy of yo
 save (see [Files](#files)).
 
 To stop the connection, click **Disconnect** in the header. Then you can open Catalyst Edit.
+
+## Linux
+
+Catalyst Edit, the editor from Line 6, has no version for Linux. Cata works on Linux without Windows,
+Wine or a virtual machine.
+
+Use Chrome, Chromium or Edge on the main device. These browsers have Web MIDI on Linux. You do not need
+a browser flag for SysEx. Allow MIDI when the browser asks. A Linux device can also be a
+[remote](#use-a-second-device-as-a-remote) in any modern browser.
+
+Linux needs these parts:
+
+- **The USB audio driver.** The kernel driver `snd-usb-audio` handles the USB MIDI interface of the
+  amp. Linux needs no driver from Line 6.
+- **The ALSA sequencer.** The module `snd-seq` supplies `/dev/snd/seq`. The module `snd-seq-midi`
+  connects the MIDI port of the amp to the sequencer. Most distributions load these modules
+  automatically. If the modules are not loaded, load them with `sudo modprobe snd-seq snd-seq-midi`.
+- **Access to the device files.** On most distributions, the desktop session gives the user access to
+  `/dev/snd/seq`. If the user has no access, add the user to the `audio` group and log in again.
+
+You do not need PipeWire, PulseAudio or JACK for Cata. Chrome uses the ALSA sequencer directly.
+
+A sandboxed browser needs more access:
+
+- A Snap browser needs the `alsa` interface. It gives access to `/dev/snd/*`.
+- A Flatpak browser needs `--device=all`. The Chromium Flatpak on Flathub has this permission.
+
+To check that Linux sees the amp:
+
+1. Connect the amp to the main device with a USB cable.
+2. Make sure that the amp is on.
+3. Run `lsusb`. The list must show a line with `0e41` for Line 6.
+4. Run `amidi -l`. The list must show the amp as a MIDI port.
+5. Run `aconnect -l`. The list must show the amp as a client.
+
+Cata looks for a MIDI port name that contains "catalyst". If the commands show the amp but Cata does
+not find it, allow MIDI in the browser.
 
 ## Change the sound
 
@@ -255,6 +293,9 @@ a different site that uses HTTPS. Then Cata opens in its own window, with its ow
 | Cata does not find the amp.                    | A different program uses the amp.                       | Close Catalyst Edit, other tabs of Cata and other MIDI programs. Open the start screen again. |
 |                                                | The browser has no MIDI permission.                     | Allow MIDI in the site settings of the browser. Load the page again.                          |
 |                                                | The cable or the power.                                 | Make sure that the amp is on. Use a different USB cable or port.                              |
+|                                                | The user has no access to `/dev/snd/seq`.               | Give the user access to `/dev/snd/seq`. See [Linux](#linux).                                  |
+|                                                | The ALSA sequencer modules are not loaded.              | Load `snd-seq` and `snd-seq-midi`. See [Linux](#linux).                                       |
+|                                                | The Snap or Flatpak browser cannot use sound devices.   | Give the browser access to the sound devices. See [Linux](#linux).                            |
 | Cata shows "The amp was disconnected."         | The USB connection stopped.                             | Examine the cable. Click **Reconnect**.                                                       |
 | The values on the page are wrong.              | Two editors used the amp at the same time.              | Close the other editor. Click **Read from amp**.                                              |
 | A knob on the amp points to a different value. | The amp is in Manual, and you changed the knob in Cata. | This is correct. Cata shows the sound. See [Manual](#manual).                                 |

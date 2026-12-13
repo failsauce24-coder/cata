@@ -63,8 +63,9 @@ A transport must obey two rules:
    must arrive complete, not in parts.
 
 Thus any MIDI connection can be a transport: Web MIDI, a MIDI library for Node, Bluetooth MIDI or a
-test double. The page uses Web MIDI ([`web/src/webmidi.ts`](../web/src/webmidi.ts)). The demo and the
-page tests use a simulated amp ([`web/src/simAmp.ts`](../web/src/simAmp.ts)) that has its own transport.
+test double. The page uses Web MIDI ([`web/src/webmidi.ts`](../web/src/webmidi.ts)). On Linux, Web MIDI
+uses the ALSA sequencer (`/dev/snd/seq`). The demo and the page tests use a simulated amp
+([`web/src/simAmp.ts`](../web/src/simAmp.ts)) that has its own transport.
 
 ## How Cata communicates with the amp
 

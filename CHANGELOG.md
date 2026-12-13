@@ -6,6 +6,12 @@ This file records the important changes to Cata. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Linux documentation: the user guide tells what Linux needs, such as the kernel driver, the ALSA
+  sequencer and access to the device files. It tells how to check that Linux sees the amp, and what
+  Snap and Flatpak browsers need. The README tells that the main device can run Linux.
+
 ### Changed
 
 - Cata is now tested on the Catalyst 100 with firmware 2.02. Users confirmed that it works, so the page
