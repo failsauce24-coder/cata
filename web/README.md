@@ -1,14 +1,15 @@
 # cata-web
 
-`cata-web` is the editor page of Cata. It connects to the Line 6 Catalyst 60 over Web MIDI, and it
-uses [`cata-core`](../core/README.md) for the protocol. It also contains the small server that
-connects a remote to the main device.
+`cata-web` is the editor page of Cata. It connects to the Line 6 Catalyst 60 or Catalyst 100 over Web
+MIDI, and it uses [`cata-core`](../core/README.md) for the protocol. It also contains the small server
+that connects a remote to the main device.
 
 For the functions of the page, read the [user guide](../docs/user-guide.md).
 
 > [!IMPORTANT]
-> Not affiliated with, endorsed by or supported by Line 6 or Yamaha Guitar Group. Tested only on a
-> Catalyst 60 with firmware 2.02. The Catalyst 100 and 200 should work, but they are not tested.
+> Not affiliated with, endorsed by or supported by Line 6 or Yamaha Guitar Group. Tested only on the
+> Catalyst 60 and the Catalyst 100 with firmware 2.02. The Catalyst 200 and the Catalyst CX models
+> should work, but they are not tested.
 
 ## Scripts
 

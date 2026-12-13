@@ -147,8 +147,8 @@ function ConnectHalf() {
 				{list}
 				{info && !info.tested && (
 					<p class="warn small">
-						Tested only on a {TESTED.model} with firmware {TESTED.firmware}. Some values can be wrong. Export
-						your presets first.
+						Tested only on the {TESTED.models.join(" and the ")} with firmware {TESTED.firmware}. Some values
+						can be wrong. Export your presets first.
 					</p>
 				)}
 				{message && state !== "connecting" && <p class="warn small">{message}</p>}

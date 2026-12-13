@@ -1,6 +1,6 @@
 ---
 name: Cata
-description: Mineral-neutral studio track-sheet control console and node-and-connector signal chain for the Line 6 Catalyst 60.
+description: Mineral-neutral studio track-sheet control console and node-and-connector signal chain for the Line 6 Catalyst 60 and Catalyst 100.
 colors:
   bg: "#f6f7f9"
   rail: "#eceff4"
@@ -294,7 +294,7 @@ components:
 
 **Creative North Star: "The Studio Track Sheet"**
 
-Cata is a calm, razor-clear studio track-sheet control console paired with a live node-and-connector signal chain ribbon. Built for Line 6 Catalyst 60 guitarists who sculpt tones on a desktop USB rig in daylight and tweak presets one-handed on a paired phone in dim rehearsal rooms, the interface prioritizes direct manipulation, immediate visual scanning, and trustworthy hardware flash diffs over decorative spectacle.
+Cata is a calm, razor-clear studio track-sheet control console paired with a live node-and-connector signal chain ribbon. Built for Line 6 Catalyst 60 and Catalyst 100 guitarists who sculpt tones on a desktop USB rig in daylight and tweak presets one-handed on a paired phone in dim rehearsal rooms, the interface prioritizes direct manipulation, immediate visual scanning, and trustworthy hardware flash diffs over decorative spectacle.
 
 The visual world refuses two opposite clichés: skeuomorphic VST3/physical-amp hardware cosplay (no brushed aluminum, faux 3D screws, leather tolex, chrome bezels, or stompbox switches) and generic warm-stone SaaS card stacks. Instead, cool mineral-neutral architectural planes sit flush against one another behind crisp `1px` hairlines with zero nested rounded cards, reserving saturated color strictly for focus, live connection state, hardware-faithful Catalyst effect categories, and amber unsaved-draft indicators.
 

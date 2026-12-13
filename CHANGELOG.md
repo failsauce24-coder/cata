@@ -6,6 +6,11 @@ This file records the important changes to Cata. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Cata is now tested on the Catalyst 100 with firmware 2.02. Users confirmed that it works, so the page
+  no longer shows **Not tested** and the warning for this amp.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added

@@ -1,16 +1,18 @@
 # cata-core
 
-`cata-core` is an unofficial protocol library for the Line 6 Catalyst 60 guitar amp. It contains the
-messages that the amp understands, and the data about the amp: models, controls, ranges and units.
+`cata-core` is an unofficial protocol library for the Line 6 Catalyst 60 and Catalyst 100 guitar amps.
+It contains the messages that the amp understands, and the data about the amp: models, controls,
+ranges and units.
 
 The library has no MIDI port, no user interface and no browser or Node code. The program that uses it
 supplies the connection to the amp. Thus you can use it with Web MIDI, a MIDI library for Node,
 Bluetooth MIDI or a test double.
 
 > [!IMPORTANT]
-> Not affiliated with, endorsed by or supported by Line 6 or Yamaha Guitar Group. Tested only on a
-> Catalyst 60 with firmware 2.02. The Catalyst 100 and 200 have the same MIDI table and should work,
-> but they are not tested. A different firmware can operate differently.
+> Not affiliated with, endorsed by or supported by Line 6 or Yamaha Guitar Group. Tested only on the
+> Catalyst 60 and the Catalyst 100 with firmware 2.02. The Catalyst 200 and the Catalyst CX models have
+> the same MIDI table and should work, but they are not tested. A different firmware can operate
+> differently.
 
 ## Install
 

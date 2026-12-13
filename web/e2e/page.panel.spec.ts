@@ -37,7 +37,7 @@ test("a first visit shows the welcome; “Don't show this again” keeps it clos
 	await page.goto("/");
 	const welcome = page.getByRole("dialog", { name: "Welcome to Cata" });
 	await expect(welcome).toContainText("did not make this app");
-	await expect(welcome).toContainText("Tested only on a Catalyst 60 with firmware 2.02");
+	await expect(welcome).toContainText("Tested on the Catalyst 60 and the Catalyst 100 with firmware 2.02");
 	// A release (0.1.1), a build after it (0.1.1-3-gf10fb01, maybe -dirty), or a commit only (a clone without tags).
 	await expect(welcome).toContainText(/Version (\d+\.\d+\.\d+[\w.-]*|[0-9a-f]{7,}(-dirty)?)\. /);
 	await expect(welcome.getByRole("link", { name: "Cata on GitHub" })).toHaveAttribute(

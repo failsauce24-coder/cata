@@ -9,12 +9,12 @@ which rules a change must obey.
    problem.
 2. Open a new issue with the **Bug report** form.
 3. Give the amp model, the firmware version, the browser and the operating system. Cata is tested only
-   on a Catalyst 60 with firmware 2.02, so this data is necessary.
+   on the Catalyst 60 and the Catalyst 100 with firmware 2.02, so this data is necessary.
 
 Do not report a security problem in a public issue. Read [SECURITY.md](SECURITY.md).
 
-**Do you have a Catalyst 100 or 200, or a different firmware?** Your report is very useful. Tell us what Cata
-shows and what the amp does. Make a copy of your presets before you test (see
+**Do you have a Catalyst 200 or a CX model, or a different firmware?** Your report is very useful. Tell
+us what Cata shows and what the amp does. Make a copy of your presets before you test (see
 [docs/user-guide.md](docs/user-guide.md#files)).
 
 ## Propose a change

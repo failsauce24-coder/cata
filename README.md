@@ -1,9 +1,9 @@
 # Cata
 
-Cata is an unofficial editor for the Line 6 Catalyst 60 guitar amp. It runs in a web browser and
-connects to the amp over USB with Web MIDI. You do not install a program, and you do not make an
-account. Any second device with a browser on the same Wi-Fi network can be a remote for the amp: a
-phone, a tablet or a different computer.
+Cata is an unofficial editor for the Line 6 Catalyst 60 and Catalyst 100 guitar amps. It runs in a web
+browser and connects to the amp over USB with Web MIDI. You do not install a program, and you do not
+make an account. Any second device with a browser on the same Wi-Fi network can be a remote for the
+amp: a phone, a tablet or a different computer.
 
 ### Try it at [usecata.app](https://usecata.app), without any installation
 
@@ -12,8 +12,8 @@ select “Add to Home Screen”. Cata then opens like a real app, icon and all.
 
 > [!IMPORTANT]
 > Cata is not affiliated with, endorsed by or supported by Line 6 or Yamaha Guitar Group. Cata is
-> tested only on a Catalyst 60 with firmware 2.02. The Catalyst 100 and 200 should work too, but they
-> are not tested (see [Supported amps](#supported-amps)). Use it at your own risk.
+> tested only on the Catalyst 60 and the Catalyst 100 with firmware 2.02. The Catalyst 200 should work
+> too, but it is not tested (see [Supported amps](#supported-amps)). Use it at your own risk.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-dark.png">
@@ -62,17 +62,18 @@ Cata supports firmware 2.02. If your amp has an earlier firmware, update it as L
 
 | Amp                          | Firmware 2.02     |
 | ---------------------------- | ----------------- |
-| Catalyst 60                  | ✅ Tested         |
-| Catalyst 100, Catalyst 200   | ❔ Should work    |
+| Catalyst 60, Catalyst 100    | ✅ Tested         |
+| Catalyst 200                 | ❔ Should work    |
 | Catalyst CX 60, 100 and 200  | ❔ Should work    |
 | All models, other firmware   | ⚠️ Not supported |
 
 **Why should the other models work?** With firmware 2, the Catalyst 60, 100 and 200 have the same MIDI
 table (see the Catalyst CX Pilot's Guide). The models are different in power, speakers and connections,
-not in the amp and effect controls. But nobody has tested Cata on a Catalyst 100 or 200. Thus Cata
-shows **Not tested** and a warning when you connect one. Make a copy of your presets before you save.
+not in the amp and effect controls. Cata is tested on the Catalyst 60 and the Catalyst 100. But nobody
+has tested Cata on a Catalyst 200. Thus Cata shows **Not tested** and a warning when you connect one.
+Make a copy of your presets before you save.
 
-**Do you have a Catalyst 100 or 200?** Please tell us if Cata works. Open an
+**Do you have a Catalyst 200 or a CX model?** Please tell us if Cata works. Open an
 [issue](https://github.com/tranhd95/cata/issues) with the model, the firmware and what you see.
 
 ## Quick start

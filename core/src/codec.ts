@@ -12,8 +12,8 @@ const MEMBER_AT = 5;
 export const FAMILY = 0x25;
 
 /**
- * The models of the family, by member. All three have the same MIDI table for firmware 2. Only the
- * Catalyst 60 is tested. The CX models answer as the model of the same size.
+ * The models of the family, by member. All three have the same MIDI table for firmware 2. The
+ * Catalyst 60 and the Catalyst 100 are tested. The CX models answer as the model of the same size.
  */
 export const MODELS: Readonly<Record<number, string>> = {
 	1: "Catalyst 60",

@@ -1,7 +1,7 @@
 {
-	"name": "Cata, an editor for the Catalyst 60",
+	"name": "Cata, an editor for the Catalyst 60 and Catalyst 100",
 	"short_name": "Cata",
-	"description": "Unofficial editor for the Line 6 Catalyst 60. Not affiliated with Line 6 or Yamaha Guitar Group.",
+	"description": "Unofficial editor for the Line 6 Catalyst 60 and Catalyst 100. Not affiliated with Line 6 or Yamaha Guitar Group.",
 	"id": "/",
 	"start_url": "/",
 	"scope": "/",

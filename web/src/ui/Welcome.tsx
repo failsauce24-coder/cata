@@ -78,8 +78,8 @@ export function Welcome() {
 				</header>
 				<div class="savebody">
 					<p class="lead">
-						Browser editor for the Line 6 Catalyst 60. Connect over USB to edit every control, effect, and
-						saved preset, and use a phone or another device as a remote.
+						Browser editor for the Line 6 Catalyst 60 and Catalyst 100. Connect over USB to edit every
+						control, effect, and saved preset, and use a phone or another device as a remote.
 					</p>
 					<ul class="welcome-list">
 						<li>
@@ -93,10 +93,10 @@ export function Welcome() {
 							<Icon name="amp" />
 							<span>
 								<b>
-									Tested only on a {TESTED.model} with firmware {TESTED.firmware}.
+									Tested on the {TESTED.models.join(" and the ")} with firmware {TESTED.firmware}.
 								</b>{" "}
-								The Catalyst 100 and 200 should work too, but nobody has tested them. With other firmware,
-								some values can be wrong. The app warns you when this applies.
+								The Catalyst 200 should work too, but nobody has tested it. With other firmware, some values
+								can be wrong. The app warns you when this applies.
 							</span>
 						</li>
 						<li>

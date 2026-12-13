@@ -36,18 +36,18 @@ export interface AmpInfo {
 	name: string | null;
 	/**
 	 * True if the amp answered as a Catalyst 60, 100 or 200. They have the same MIDI table for firmware 2,
-	 * so the tables should fit all three; only the Catalyst 60 is tested.
+	 * so the tables should fit all three; the Catalyst 60 and the Catalyst 100 are tested.
 	 */
 	model: boolean;
 	/** Firmware as text, e.g. "2.02"; null if the amp did not say. */
 	firmware: string | null;
-	/** True only for the model and firmware this library was tested on. */
+	/** True if the amp is one of the models and firmware this library was tested on. */
 	tested: boolean;
 }
 
-/** The model and firmware the tables were made for and tested on. */
+/** The models and firmware the tables were made for and tested on. */
 export const TESTED = {
-	model: "Catalyst 60",
+	models: ["Catalyst 60", "Catalyst 100"],
 	firmware: firmwareText(catalyst60.file.deviceVersion),
 } as const;
 
@@ -79,11 +79,12 @@ async function introduce(session: Session): Promise<AmpInfo> {
 	const version = await session.firmware();
 	const device = deviceOf(await session.identify());
 	const name = device !== null && device >>> 16 === FAMILY ? (MODELS[device & 0xffff] ?? null) : null;
+	const models: readonly string[] = TESTED.models;
 	return {
 		name,
 		model: name !== null,
 		firmware: version === null ? null : firmwareText(version),
-		tested: device === catalyst60.file.device && version === catalyst60.file.deviceVersion,
+		tested: name !== null && models.includes(name) && version === catalyst60.file.deviceVersion,
 	};
 }
 

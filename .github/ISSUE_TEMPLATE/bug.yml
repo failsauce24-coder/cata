@@ -46,7 +46,7 @@ body:
     attributes:
       label: Amp model and firmware
       description: Catalyst Edit and the start screen of Cata show the firmware version.
-      placeholder: Catalyst 60, firmware 2.02
+      placeholder: Catalyst 60 or 100, firmware 2.02
     validations:
       required: true
   - type: input
