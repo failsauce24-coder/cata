@@ -2260,6 +2260,12 @@ body.offline .side [data-needs-amp] .btn {
 	background: var(--bg);
 }
 
+.foot-links {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
 /* ---- Tooltip ---- */
 
 .tip {
@@ -2706,10 +2712,10 @@ body.offline .side [data-needs-amp] .btn {
 	height: 40px;
 }
 
-/* On a phone the sheet is tall: keep the demo offer to one row, so that its button stays in view. */
+/* On a phone the sheet is tall: let the demo offer wrap, so that its button stays in view. */
 @media (max-width: 560px) {
 	.startfoot {
-		flex-wrap: nowrap;
+		flex-wrap: wrap;
 	}
 
 	.startfoot .long {

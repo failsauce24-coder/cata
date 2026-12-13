@@ -65,6 +65,18 @@ test("a first visit shows the welcome; “Don't show this again” keeps it clos
 	await page.context().close();
 });
 
+test("the footer and the start screen link to the source code on GitHub", async ({ page }) => {
+	await page.goto("/");
+	const url = "https://github.com/tranhd95/cata";
+	const foot = page.locator("footer.foot").getByRole("link", { name: /GitHub/ });
+	await expect(foot).toBeVisible();
+	await expect(foot).toHaveAttribute("href", url);
+	const start = page.getByRole("dialog", { name: "How do you want to start?" });
+	const startLink = start.getByRole("link", { name: /GitHub/ });
+	await expect(startLink).toBeVisible();
+	await expect(startLink).toHaveAttribute("href", url);
+});
+
 test("without an amp, the start sheet offers both ways in; Connect opens it again", async ({ page }) => {
 	await page.goto("/");
 	const start = page.getByRole("dialog", { name: "How do you want to start?" });

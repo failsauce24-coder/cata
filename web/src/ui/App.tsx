@@ -441,9 +441,14 @@ export function App() {
 						Cata · unofficial editor for the {TESTED.models.join(" and the ")} · tested with firmware{" "}
 						{TESTED.firmware} · not from Line 6
 					</span>
-					<button class="linkbtn" type="button" onClick={showWelcome}>
-						About and tips
-					</button>
+					<div class="foot-links">
+						<button class="linkbtn" type="button" onClick={showWelcome}>
+							About and tips
+						</button>
+						<a class="linkbtn" href="https://github.com/tranhd95/cata" target="_blank" rel="noopener">
+							GitHub
+						</a>
+					</div>
 				</footer>
 			</div>
 

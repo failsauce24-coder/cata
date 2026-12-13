@@ -265,6 +265,9 @@ export function Start() {
 						<button class="btn" type="button" onClick={() => openDemo(true)}>
 							{leftDemo ? "Back to the demo" : "Try a demo amp"}
 						</button>
+						<a class="linkbtn" href="https://github.com/tranhd95/cata" target="_blank" rel="noopener">
+							GitHub
+						</a>
 					</div>
 				)}
 			</div>
