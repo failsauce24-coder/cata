@@ -20,6 +20,11 @@ This file records the important changes to Cata. The format follows
   no longer shows **Not tested** and the warning for this amp. The docs tell that the Catalyst CX 60
   and CX 100 very likely work, because they answer as the Catalyst 60 and 100.
 
+### Fixed
+
+- On a phone, the start screen cut off the demo offer when it showed an amp. Now the middle part
+  scrolls, and the demo offer stays in view.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added
