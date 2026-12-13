@@ -72,7 +72,7 @@ To stop the connection, click **Disconnect** in the header. Then you can open Ca
 ## Linux
 
 Catalyst Edit, the editor from Line 6, has no version for Linux. Cata works on Linux without Windows,
-Wine or a virtual machine.
+Wine or a virtual machine. Cata is tested on Pop!_OS. There, the amp works with no driver to install.
 
 Use Chrome, Chromium or Edge on the main device. These browsers have Web MIDI on Linux. You do not need
 a browser flag for SysEx. Allow MIDI when the browser asks. A Linux device can also be a
@@ -81,7 +81,8 @@ a browser flag for SysEx. Allow MIDI when the browser asks. A Linux device can a
 Linux needs these parts:
 
 - **The USB audio driver.** The kernel driver `snd-usb-audio` handles the USB MIDI interface of the
-  amp. Linux needs no driver from Line 6.
+  amp. This driver is part of the Linux kernel, and the distributions include it. It loads
+  automatically when you connect the amp. You do not install a driver from Line 6.
 - **The ALSA sequencer.** The module `snd-seq` supplies `/dev/snd/seq`. The module `snd-seq-midi`
   connects the MIDI port of the amp to the sequencer. Most distributions load these modules
   automatically. If the modules are not loaded, load them with `sudo modprobe snd-seq snd-seq-midi`.

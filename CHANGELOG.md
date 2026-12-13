@@ -10,7 +10,8 @@ This file records the important changes to Cata. The format follows
 
 - Linux documentation: the user guide tells what Linux needs, such as the kernel driver, the ALSA
   sequencer and access to the device files. It tells how to check that Linux sees the amp, and what
-  Snap and Flatpak browsers need. The README tells that the main device can run Linux.
+  Snap and Flatpak browsers need. The README tells that the main device can run Linux. Cata is tested
+  on Pop!_OS.
 - A link to the source code on GitHub in the footer and on the start screen.
 
 ### Changed
