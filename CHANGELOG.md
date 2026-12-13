@@ -6,6 +6,8 @@ This file records the important changes to Cata. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-13
+
 ### Added
 
 - Linux documentation: the user guide tells what Linux needs, such as the kernel driver, the ALSA
@@ -105,7 +107,8 @@ The first public version.
 - `cata-core`: a protocol library without platform code, for other programs.
 - Tests in Chromium, Firefox and WebKit, and tests on a real amp.
 
-[Unreleased]: https://github.com/tranhd95/cata/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/tranhd95/cata/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/tranhd95/cata/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/tranhd95/cata/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/tranhd95/cata/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/tranhd95/cata/releases/tag/v0.1.0

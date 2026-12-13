@@ -1,6 +1,6 @@
 {
 	"name": "cata",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"private": true,
 	"description": "Unofficial editor and protocol library for the Line 6 Catalyst 60 guitar amp. Not affiliated with Line 6 or Yamaha Guitar Group.",
 	"license": "MIT",
