@@ -416,7 +416,7 @@ Cata's geometry is tight, technical, and understated — disciplined small radii
   - `8px` (`lg`): Compound containers — segmented track wells (`.tabs`, `.seg`, `.bank-switch`, `.position`), `.readout`, `.knob` tiles, `.tog` switch containers, `.diff` lists, `.amplist`, `.qr` frame, `.paircode-row`, and Start `.halficon`.
   - `12px` (`xl`): Floating modal sheets (`.sheet`) and `.celebrate-card`.
   - `999px` (`pill`): Floating `.knob-hud`, `.tog .track`, firmware status `.tag` badges, and thin custom scrollbars.
-  - `50%` (`full`): `8×8px` live status dots (`.sdot`, `.pdot`, `.pmain .dot`, `.arow .dot`) and `16×16px` toggle thumbs.
+  - `50%` (`full`): `8×8px` live status dots (`.sdot`, `.pdot`, `.pmain .dot`, `.arow .dot`, `.nearlist .dot`, which sends out a `2s` fading ring) and `16×16px` toggle thumbs.
 - **Iconography**: Custom hand-drawn `24×24` single-weight line SVGs (`Icon.tsx`, `stroke: currentColor`, `stroke-width: 1.85`, `stroke-linecap: round`, `stroke-linejoin: round`, default `16px`, chain `.cicon` badges `15px`, tab/subsection icons `14px`).
 - **Rotary Dial Vector Geometry**: Flat `72×72` SVG (`68×68px` main, `60×60px` small deep knobs): three `2px` radial calibration ticks at `-135°`, `0°`, and `+135°` (`opacity: 0.55`); `270°` background arc (`r=29`, `stroke-width: 4.2`, `--track`); active value arc (`r=29`, `stroke-width: 4.4`, `var(--c)` or `--change`); flat center circle (`r=20`, `--cap` fill, `1.4px` `--cap-stroke`, shifting to `1.8px` `--accent` while active); and crisp radial pointer line (`r=7` to `r=18`, `stroke-width: 2.6`, `--ink` or `--change`).
 

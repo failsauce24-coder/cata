@@ -130,7 +130,7 @@ function NearList({ rows }: { rows: NearRow[] }) {
 					{rows.map((row) => (
 						<li key={row.id} data-id={row.id}>
 							<span class="nearname">
-								<Icon name="remote" size={15} />
+								<span class="dot" aria-hidden="true" />
 								{row.label}
 							</span>
 							{row.state === "invited" ? (

@@ -2854,6 +2854,36 @@ body.offline .side [data-needs-amp] .btn {
 	font-weight: 600;
 }
 
+/* The live dot of the list of amps, with a ring that grows and fades: the device is there now. */
+.nearlist .dot {
+	position: relative;
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--on);
+}
+
+.nearlist .dot::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background: var(--on);
+	animation: near-pulse 2s var(--ease) infinite;
+}
+
+@keyframes near-pulse {
+	from {
+		opacity: 0.6;
+		transform: scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: scale(2.75);
+	}
+}
+
 .nearstate {
 	font-size: 13px;
 	color: var(--muted);
