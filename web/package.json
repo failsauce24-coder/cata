@@ -25,7 +25,7 @@
 		"check": "pnpm lint && pnpm typecheck",
 		"test:e2e": "playwright test --project=panel",
 		"test:browsers": "playwright test --project=panel --project=panel-firefox --project=panel-webkit",
-		"test:server": "node --experimental-strip-types --test server/serve.test.ts",
+		"test:server": "node --experimental-strip-types --test server/signal.test.ts server/serve.test.ts",
 		"test:amp": "playwright test --project=amp"
 	},
 	"dependencies": {
