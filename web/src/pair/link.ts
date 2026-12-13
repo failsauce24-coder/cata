@@ -124,13 +124,132 @@ export function opened(
 	});
 }
 
-/** A short name for this device, shown on the computer once it is paired. */
+/** A short name for this device, shown on the computer once it is paired or found nearby. */
 export function deviceName(): string {
 	const ua = navigator.userAgent;
 	if (/iPhone/.test(ua)) return "iPhone";
 	if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "iPad";
 	if (/Android/.test(ua)) return /Mobile/.test(ua) ? "Android phone" : "Android tablet";
+	if (/CrOS/.test(ua)) return "Chromebook";
+	if (/Macintosh|Mac OS X/.test(ua)) return "Mac";
+	if (/Windows/.test(ua)) return "Windows computer";
+	if (/Linux/.test(ua)) return "Linux computer";
 	return "Another browser";
+}
+
+// ---- the nearby flow: a device on the start sheet says that it is there --------------------------
+
+/** A device that can be found on this network, as the main device sees it. */
+export interface NearDevice {
+	id: string;
+	label: string;
+	state: "idle" | "invited" | "declined";
+}
+
+/** A question from a main device: pair this device as its remote? */
+export interface NearInvite {
+	room: string;
+	from: string;
+}
+
+const TAG_KEY = "cata-near-tag";
+const TAG_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no look-alikes: no 0/O and no 1/I
+const TAG = /^[A-HJ-NP-Z2-9]{4}$/;
+let tag: string | null = null;
+
+/** Four characters that tell two devices of the same kind apart, kept for this tab. */
+export function nearTag(): string {
+	if (tag) return tag;
+	try {
+		const kept = sessionStorage.getItem(TAG_KEY);
+		if (kept && TAG.test(kept)) {
+			tag = kept;
+			return tag;
+		}
+	} catch {
+		// not remembered; a new tag works the same
+	}
+	tag = [...crypto.getRandomValues(new Uint8Array(4))]
+		.map((byte) => TAG_CHARS[byte % TAG_CHARS.length])
+		.join("");
+	try {
+		sessionStorage.setItem(TAG_KEY, tag);
+	} catch {
+		// not remembered; a new tag works the same
+	}
+	return tag;
+}
+
+/** This device as the other device sees it, for example "iPhone · K7Q2". */
+export const nearLabel = () => `${deviceName()} · ${nearTag()}`;
+
+/** Say that this device can be found. The reply has the secret that keeps the presence this tab's. */
+export async function registerNear(label: string): Promise<{ id: string; key: string } | null> {
+	const res = await post("/pair/near", { label });
+	if (res.status !== 200 || !res.body) return null;
+	return { id: String(res.body.id), key: String(res.body.key) };
+}
+
+/**
+ * Wait until the invite for this device is different from `have` (the room of the invite on screen, or
+ * "" for none). Then the new invite, or null when the main device took it back. "gone": register again.
+ */
+export async function pollNear(
+	id: string,
+	key: string,
+	have: string,
+	wait: () => boolean,
+): Promise<{ invite: NearInvite | null } | "timeout" | "gone" | "refused"> {
+	const query = `key=${encodeURIComponent(key)}&have=${encodeURIComponent(have)}`;
+	const res = await signal(`/pair/near/${id}?${query}`, { wait });
+	if (res.status === 200 && res.body) {
+		const invite = res.body.invite as Record<string, unknown> | null;
+		return {
+			invite:
+				invite && typeof invite.room === "string" && typeof invite.from === "string"
+					? { room: invite.room, from: invite.from }
+					: null,
+		};
+	}
+	if (res.status === 204) return "timeout";
+	if (res.status === 404) return "gone";
+	return "refused";
+}
+
+export async function declineNear(id: string, key: string): Promise<void> {
+	await post(`/pair/near/${id}/decline`, { key }).catch(() => undefined);
+}
+
+/** Stop being findable. `keepalive`, so that it also arrives when the tab closes. */
+export async function deleteNear(id: string, key: string): Promise<void> {
+	await fetch(`/pair/near/${id}?key=${encodeURIComponent(key)}`, { method: "DELETE", keepalive: true }).catch(
+		() => undefined,
+	);
+}
+
+/** The devices that can be found in the group of the main device's room. */
+export async function listNear(id: string, key: string): Promise<NearDevice[]> {
+	const res = await signal(`/pair/${id}/near?key=${encodeURIComponent(key)}`).catch(() => null);
+	if (res?.status !== 200 || !res.body) return [];
+	const devices = Array.isArray(res.body.devices) ? res.body.devices : [];
+	return devices.flatMap((device): NearDevice[] => {
+		if (!device || typeof device !== "object") return [];
+		const { id: nearId, label, state } = device as Record<string, unknown>;
+		if (typeof nearId !== "string" || typeof label !== "string") return [];
+		return [
+			{
+				id: nearId,
+				label,
+				state: state === "invited" || state === "declined" ? state : "idle",
+			},
+		];
+	});
+}
+
+/** Ask a device to accept this main device. Returns the status: 204, 404, 409 or 429. */
+export async function inviteNear(id: string, key: string, to: string, from: string): Promise<number> {
+	const res = await post(`/pair/${id}/invite`, { key, to, from }).catch(() => null);
+	return res?.status ?? 0;
 }
 
 /** Ask the pairing server; long waits come back empty (204) and are asked again until `until()` is false. */

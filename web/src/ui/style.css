@@ -2820,6 +2820,70 @@ body.offline .side [data-needs-amp] .btn {
 
 /* ---- Pairing dialog & phone join form ---- */
 
+/* Devices nearby: one row each, the name at the left and Pair at the right. */
+.nearlist h3 {
+	margin: 0 0 8px;
+	font-size: 14px;
+}
+
+.nearlist ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+}
+
+.nearlist li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	padding: 8px 10px 8px 12px;
+}
+
+.nearlist li + li {
+	border-top: 1px solid var(--line);
+}
+
+.nearname {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-right: auto;
+	font-weight: 600;
+}
+
+.nearstate {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.nearstate.warn {
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.pairor {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 4px 0 2px;
+	color: var(--muted);
+	font-size: 12.5px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.pairor::before,
+.pairor::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: var(--line);
+}
+
 .pairwait {
 	display: grid;
 	grid-template-columns: 184px 1fr;

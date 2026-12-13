@@ -4,7 +4,14 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { remote } from "../device.ts";
-import { showPairDialog, startPairing, stopPairing, usePairHost } from "../pair/host.ts";
+import {
+	inviteNearby,
+	type NearRow,
+	showPairDialog,
+	startPairing,
+	stopPairing,
+	usePairHost,
+} from "../pair/host.ts";
 import { PAIR_LINK } from "../pair/remote.ts";
 import { qrPath } from "../qr.ts";
 import { useCelebration } from "./celebrate.ts";
@@ -111,9 +118,58 @@ function WaitingBody({ url, code }: { url: string; code: string }) {
 	);
 }
 
+/** The devices nearby that show the start sheet of Cata: one click invites one, and its user accepts. */
+function NearList({ rows }: { rows: NearRow[] }) {
+	return (
+		<section class="nearlist" aria-labelledby="near-title">
+			<h3 id="near-title">Devices nearby</h3>
+			{rows.length === 0 ? (
+				<p class="hint">No devices found. Open Cata on the other device, on the same Wi-Fi.</p>
+			) : (
+				<ul>
+					{rows.map((row) => (
+						<li key={row.id} data-id={row.id}>
+							<span class="nearname">
+								<Icon name="remote" size={15} />
+								{row.label}
+							</span>
+							{row.state === "invited" ? (
+								<span class="nearstate" role="status">
+									Waiting for an answer…
+								</span>
+							) : (
+								<>
+									{row.problem ? (
+										<span class="nearstate warn">{row.problem}</span>
+									) : (
+										row.state === "declined" && (
+											<span class="nearstate" role="status">
+												Declined.
+											</span>
+										)
+									)}
+									<button
+										class="btn"
+										type="button"
+										disabled={row.sending}
+										aria-label={`Pair ${row.label}`}
+										onClick={() => void inviteNearby(row.id)}
+									>
+										Pair
+									</button>
+								</>
+							)}
+						</li>
+					))}
+				</ul>
+			)}
+		</section>
+	);
+}
+
 /** The computer's dialog: the code, and the paired phone. */
 export function PairDialog() {
-	const { state, dialog } = usePairHost();
+	const { state, dialog, near } = usePairHost();
 	const open = dialog && state.kind !== "off" && !remote;
 	const waiting = state.kind === "starting" || state.kind === "waiting";
 	const close = () => (waiting || state.kind === "error" ? void stopPairing() : showPairDialog(false));
@@ -147,7 +203,15 @@ export function PairDialog() {
 			body = <p class="hint">Getting a code…</p>;
 			break;
 		case "waiting":
-			body = <WaitingBody url={state.url} code={state.code} />;
+			body = (
+				<>
+					<NearList rows={near} />
+					<div class="pairor" aria-hidden="true">
+						<span>or scan the code</span>
+					</div>
+					<WaitingBody url={state.url} code={state.code} />
+				</>
+			);
 			break;
 		case "connecting":
 			body = <p class="hint">Connecting to {state.name}…</p>;

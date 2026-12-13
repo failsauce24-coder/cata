@@ -8,7 +8,20 @@ import { device, remote } from "../device.ts";
 import { celebrate } from "../ui/celebrate.ts";
 import { forRemote, sharedPresets } from "../ui/manager.ts";
 import { idle, subscribe } from "../ui/store.ts";
-import { gathered, type Message, newConnection, opened, pairUrl, post, signal, Wire } from "./link.ts";
+import {
+	deviceName,
+	gathered,
+	inviteNear,
+	listNear,
+	type Message,
+	type NearDevice,
+	newConnection,
+	opened,
+	pairUrl,
+	post,
+	signal,
+	Wire,
+} from "./link.ts";
 
 export type HostState =
 	| { kind: "off" }
@@ -29,15 +42,27 @@ function set(next: HostState, show?: boolean): void {
 	for (const listener of listeners) listener();
 }
 
+/** A device nearby as the dialog shows it: what the server says, and what this device last saw. */
+export interface NearRow extends NearDevice {
+	/** The Pair click is on its way. */
+	sending: boolean;
+	/** Why the last invite did not go, or null. */
+	problem: string | null;
+}
+
+let near: NearRow[] = [];
+const problems = new Map<string, string>();
+let sending: string | null = null;
+
 /** What pairing is doing, and whether its dialog is open; the component is drawn again on every change. */
-export function usePairHost(): { state: HostState; dialog: boolean } {
+export function usePairHost(): { state: HostState; dialog: boolean; near: NearRow[] } {
 	const [, redraw] = useState(0);
 	useEffect(() => {
 		const listener = () => redraw((n) => n + 1);
 		listeners.add(listener);
 		return () => void listeners.delete(listener);
 	}, []);
-	return { state, dialog };
+	return { state, dialog, near };
 }
 
 export const showPairDialog = (show: boolean) => set(state, show);
@@ -72,6 +97,62 @@ async function openRoom(
 		code: typeof body.code === "string" ? body.code : null,
 		key: String(body.key),
 	};
+}
+
+// ---- devices nearby: listed while the code is on screen, and invited with one click ----------------
+
+const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+function showNear(devices: NearDevice[]): void {
+	for (const id of problems.keys()) if (!devices.some((d) => d.id === id)) problems.delete(id);
+	near = devices.map((d) => ({ ...d, sending: d.id === sending, problem: problems.get(d.id) ?? null }));
+	set(state);
+}
+
+/** While this pairing waits with its room open: ask the server every 2 s which devices are nearby. */
+async function watchNear(my: number): Promise<void> {
+	while (my === session && state.kind === "waiting") {
+		const current = room;
+		if (!current) break;
+		const devices = await listNear(current.id, current.key);
+		if (my !== session || state.kind !== "waiting") break;
+		showNear(devices);
+		await pause(2000);
+	}
+	problems.clear();
+	sending = null;
+	near = [];
+	set(state);
+}
+
+/** What the invited device sees as the name of this one, for example "Catalyst 60 · Mac". */
+function hostLabel(): string {
+	const amp = device.snapshot().info?.name ?? "Cata";
+	return `${amp} · ${deviceName()}`;
+}
+
+/** Ask a device nearby to be the remote. Its user answers on that device. */
+export async function inviteNearby(to: string): Promise<void> {
+	const current = room;
+	if (!current || state.kind !== "waiting" || sending) return;
+	sending = to;
+	problems.delete(to);
+	showNear(near);
+	const status = await inviteNear(current.id, current.key, to, hostLabel());
+	sending = null;
+	if (status === 204) {
+		near = near.map((d) => (d.id === to ? { ...d, state: "invited" as const } : d));
+	} else {
+		problems.set(
+			to,
+			status === 409
+				? "This device has a question from a different main device."
+				: status === 429
+					? "Too many invites. Use the code."
+					: "This device is not there any longer.",
+		);
+	}
+	showNear(near);
 }
 
 async function closeRoom(): Promise<void> {
@@ -161,6 +242,7 @@ export async function startPairing(): Promise<void> {
 		room = await openRoom();
 		if (my !== session) return void closeRoom();
 		set({ kind: "waiting", code: room.code ?? "", url: pairUrl(room.id) });
+		void watchNear(my);
 		const offer = await waitOffer(my);
 		if (!offer) return;
 		peer = offer.name;
