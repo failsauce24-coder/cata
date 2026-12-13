@@ -93,6 +93,12 @@ two contexts can connect in this browser. If they cannot, the tests skip:
 
 On Linux (CI) and macOS, the pairing tests run in all three engines.
 
+The tests of devices nearby ([`pair.near.panel.spec.ts`](../web/e2e/pair.near.panel.spec.ts)) put each
+test on its own network. Each browser context sends its own address in `X-Forwarded-For`. Thus
+Playwright starts the dev server with `TRUST_PROXY=1`. Playwright uses a dev server that runs already
+as it is. Stop a dev server that runs without `TRUST_PROXY=1`, because then all test devices are on one
+network.
+
 The WebKit of Playwright is not Safari. Thus also do the [checklist on real phones](#real-phones)
 before a release.
 
@@ -117,6 +123,9 @@ The page tests use the Vite dev server. The production server,
 [`web/server/serve.test.ts`](../web/server/serve.test.ts) starts `serve.ts` with the built page and
 examines its responses: the page, the built files, the file types and the cache headers. A path that is
 not a file must get 404, not the page. The tests use the test runner of Node, with no packages.
+
+[`web/server/signal.test.ts`](../web/server/signal.test.ts) examines the pairing server without the
+built page: the network groups of addresses, the devices nearby, the invites and the limits.
 
 ```sh
 pnpm build

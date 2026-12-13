@@ -214,7 +214,18 @@ The two roles need different browser functions:
 - **The remote needs only WebRTC,** which all modern browsers have. Thus any device with a modern
   browser can be a remote. We test Chrome, Edge, Firefox and Safari.
 
-To start a remote:
+To start a remote with a device nearby:
+
+1. On the second device, open Cata. Keep the start screen open. It shows the name of the device, for
+   example **iPhone · K7Q2**.
+2. On the main device, connect the amp.
+3. On the main device, click **Remote control**. Under **Devices nearby**, Cata shows the devices on
+   the same network that show the start screen.
+4. Find the name of the second device, and click **Pair**.
+5. On the second device, select **Accept**.
+6. Keep the tab of Cata open on the main device.
+
+To start a remote with a code:
 
 1. On the main device, connect the amp.
 2. On the main device, click **Remote control**. Cata shows a QR code and a six-digit code.
@@ -222,12 +233,17 @@ To start a remote:
    **Use as a remote** on the start screen, type the six digits and select **Join**.
 4. Keep the tab of Cata open on the main device.
 
+Use the code when the second device is not under **Devices nearby**. For example, a guest Wi-Fi, a VPN
+or a mobile network can put the two devices on different addresses.
+
 The two devices must be on the same Wi-Fi network. Turn off a VPN, or exclude the browser from it. The
 connection goes directly between the two browsers. No server relays it.
 
 - One remote can be connected at a time.
 - A code operates one time, for ten minutes.
 - Show the code only to your own devices. The main device shows the name of the remote.
+- Select **Accept** only if you clicked **Pair** on your own main device. Other people on the same
+  network can see the name of your device and ask. Nothing connects until you select **Accept**.
 - If the connection stops, or a tab loads again, the remote connects again automatically. The tab on
   the main device must stay open.
 - To stop the remote, click **Stop remote** on the remote or on the main device.

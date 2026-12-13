@@ -13,6 +13,9 @@ This file records the important changes to Cata. The format follows
   Snap and Flatpak browsers need. The README tells that the main device can run Linux. Cata is tested
   on Pop!_OS.
 - A link to the source code on GitHub in the footer and on the start screen.
+- **Devices nearby.** The main device finds the devices on the same network that show the start
+  screen of Cata. Click **Pair** on the main device, and select **Accept** on the other device: it is
+  the remote, with no code to type. The QR code and the six-digit code still operate.
 
 ### Changed
 

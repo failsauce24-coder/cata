@@ -147,8 +147,9 @@ message, and the remote replies with an `answer` message (`askRemote` in `host.t
 | [`web/src/pair/link.ts`](../web/src/pair/link.ts)     | The WebRTC connection, the data channel and its messages      |
 | [`web/src/pair/host.ts`](../web/src/pair/host.ts)     | The main device: the code, the requests of the remote         |
 | [`web/src/pair/remote.ts`](../web/src/pair/remote.ts) | The remote: an amp that is on the main device                 |
+| [`web/src/pair/near.ts`](../web/src/pair/near.ts)     | A device that the main device can find nearby                 |
 | [`web/src/ui/sync.ts`](../web/src/ui/sync.ts)         | Sync of the two libraries                                     |
-| [`web/server/signal.ts`](../web/server/signal.ts)     | The pairing server: one offer and one answer                  |
+| [`web/server/signal.ts`](../web/server/signal.ts)     | The pairing server: one offer and one answer, devices nearby  |
 
 This is the sequence:
 
@@ -172,6 +173,35 @@ Security:
   open can be replaced only with its key, so the remote cannot take the place of the main device.
 - The server limits the rooms: 500 in all, 20 from one address, and four waiting requests in one room.
 - A reload of the tab on the main device keeps the pairing. A close of the tab stops it.
+
+### Devices nearby
+
+The main device can also find the remote, as Bluetooth pairing does:
+
+1. A device that shows the start sheet (no amp, not a remote, page visible) registers a presence on
+   the server, with a label such as "iPhone · K7Q2". The four characters tell two devices of the same
+   kind apart. The device then waits for an invite with a long poll.
+2. While "Remote control" waits with its room open, the main device asks the server every two seconds
+   for the presences in its network group. It shows them under "Devices nearby".
+3. The user clicks **Pair** on the main device. The server gives the room id to that one presence.
+4. The device asks its user. **Accept** opens the usual pairing link with that room id (`#pair=<id>`),
+   and the sequence above continues. **Decline** tells the main device.
+
+The network group is the address that the server sees (`bucket()` in `signal.ts`): the exact public IPv4
+address, or the first four parts (the /64) of an IPv6 address. All private and loopback addresses are
+one group, so that a server on the local network works. The server never sends a group to a client.
+
+Security:
+
+- The group is only a hint. A different person on the same public address (a café, an office, a mobile
+  network) can see the label of a device. The label contains only the kind of device and four random
+  characters.
+- Two people agree before a remote connects: the owner of the amp clicks **Pair** on the main device,
+  and the user of the device clicks **Accept**. Only the invited device gets the room id.
+- A presence stays for 40 seconds after its last poll. A tab removes its presence when the start sheet
+  closes or the tab closes. The server keeps presences only in memory.
+- The server limits the presences: 500 in all, 20 in one group, eight in one list, and ten invites
+  from one room.
 
 ## Design files
 

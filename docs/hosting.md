@@ -54,6 +54,12 @@ The server also limits the pairing rooms: 500 in all, 20 from one address, and f
 in one room. These limits also count the address of the client, so they also need `TRUST_PROXY=1`
 behind a proxy.
 
+**Devices nearby** also need the address of the client. The main device lists the devices that come
+from the same address, and all private addresses count as one network. Behind a proxy without
+`TRUST_PROXY=1`, all clients come from the address of the proxy. Then each main device lists the
+devices of all users. They still cannot connect without **Pair** and **Accept**, but they see the
+names.
+
 > [!IMPORTANT]
 > With `TRUST_PROXY=1`, clients must reach the server only through the proxy. A client that reaches the
 > server directly can write any address in `X-Forwarded-For`, and the limits do not stop it.

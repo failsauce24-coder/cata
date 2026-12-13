@@ -33,8 +33,9 @@ select “Add to Home Screen”. Cata then opens like a real app, icon and all.
 - **Catalyst Edit files.** Open and save one preset (`.catl6p`) or a set of twelve (`.catl6a`).
 - **Share to the cloud.** On a phone, an export goes to Google Drive, Dropbox or a different app
   through the share sheet, with no sign-in in Cata.
-- **Remote.** Control the amp from any second device with a browser. Scan a QR code or type a
-  six-digit code. The remote gets the full page, and both devices stay in control. **Sync** makes the
+- **Remote.** Control the amp from any second device with a browser. Select the device under
+  **Devices nearby** and accept on it, as with Bluetooth, or scan a QR code or type a six-digit code.
+  The remote gets the full page, and both devices stay in control. **Sync** makes the
   libraries of the two devices the same.
 - **Demo amp.** Try Cata without an amp, in all browsers, with a simulated Catalyst 60.
 - **Installable.** Install Cata as an app from a site that uses HTTPS.
