@@ -69,5 +69,9 @@ export default defineConfig({
 		command: "pnpm dev --port 5173 --strictPort",
 		url: "http://localhost:5173",
 		reuseExistingServer: true,
+		// The pairing server trusts X-Forwarded-For, so that a test can put two devices on two networks
+		// (pair.near.panel.spec.ts). A request without the header counts as before. A server that runs
+		// already is used as it is: start it with TRUST_PROXY=1 for those tests.
+		env: { TRUST_PROXY: "1" },
 	},
 });
