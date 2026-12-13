@@ -303,3 +303,32 @@ test("the remote offers to sync the libraries when it connects; Sync on either d
 		"Libraries synced: 0 presets came here, 1 preset went to the remote.",
 	);
 });
+
+test("when the main device disconnects from the amp, the remote says so at once", async ({
+	page,
+	browser,
+}) => {
+	const computer = page;
+	await computer.goto("/?sim");
+	await computer.getByRole("button", { name: "Connect to Catalyst 60 (simulated)" }).click();
+	await expect(computer.locator("#status")).toContainText("Connected");
+	await computer.locator("#pair").click();
+	const qr = computer.locator(".pairwait .qr");
+	await expect(qr).toHaveAttribute("data-link", /#pair=[0-9a-f]{32}$/);
+	const context = await browser.newContext({ baseURL: "http://localhost:5173", storageState: WELCOMED });
+	phones.push(context);
+	const remote = await context.newPage();
+	await remote.goto((await qr.getAttribute("data-link")) ?? "");
+	await expect(computer.locator("#pair")).toContainText("Remote:", { timeout: 20_000 });
+	await expect(remote.locator("#status")).toHaveText("Connected", { timeout: 20_000 });
+	await remote.keyboard.press("Escape"); // a sync question, if any
+
+	await computer.locator("#disconnect").click();
+	const question = computer.getByRole("dialog", { name: "Disconnect from the amp?" });
+	await question.getByRole("button", { name: "Disconnect", exact: true }).click();
+	await expect(computer.locator("#status")).toHaveText("Not connected");
+	await expect(remote.locator("#status")).toHaveText("The main device is not connected to the amp.", {
+		timeout: 5_000,
+	});
+	await remote.screenshot({ path: "e2e/.results/remote-after-disconnect.png" });
+});
