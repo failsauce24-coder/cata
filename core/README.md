@@ -10,9 +10,9 @@ Bluetooth MIDI or a test double.
 
 > [!IMPORTANT]
 > Not affiliated with, endorsed by or supported by Line 6 or Yamaha Guitar Group. Tested only on the
-> Catalyst 60 and the Catalyst 100 with firmware 2.02. The Catalyst 200 and the Catalyst CX models have
-> the same MIDI table and should work, but they are not tested. A different firmware can operate
-> differently.
+> Catalyst 60 and the Catalyst 100 with firmware 2.02. The Catalyst CX 60 and CX 100 answer as the
+> Catalyst 60 and 100, so they very likely work. The Catalyst 200 and CX 200 have the same MIDI table
+> and should work. These models are not tested. A different firmware can operate differently.
 
 ## Install
 

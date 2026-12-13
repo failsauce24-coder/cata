@@ -8,8 +8,8 @@ For the functions of the page, read the [user guide](../docs/user-guide.md).
 
 > [!IMPORTANT]
 > Not affiliated with, endorsed by or supported by Line 6 or Yamaha Guitar Group. Tested only on the
-> Catalyst 60 and the Catalyst 100 with firmware 2.02. The Catalyst 200 and the Catalyst CX models
-> should work, but they are not tested.
+> Catalyst 60 and the Catalyst 100 with firmware 2.02. The Catalyst CX 60 and CX 100 very likely work.
+> The Catalyst 200 and CX 200 should work. These models are not tested.
 
 ## Scripts
 

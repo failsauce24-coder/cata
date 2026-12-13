@@ -275,8 +275,9 @@ a different site that uses HTTPS. Then Cata opens in its own window, with its ow
 
 ## Limits
 
-- Cata is tested only on the Catalyst 60 and the Catalyst 100 with firmware 2.02. The Catalyst 200 and
-  the CX models should work, but they are not tested.
+- Cata is tested only on the Catalyst 60 and the Catalyst 100 with firmware 2.02. The Catalyst CX 60
+  and CX 100 answer as the Catalyst 60 and 100, so they very likely work. The Catalyst 200 and CX 200
+  should work. Nobody has tested these models.
 - The amp serves one editor at a time.
 - The amp must load a preset to read it. Thus you hear each preset when Cata saves a set.
 - Some units are different from Catalyst Edit. The delay time is in milliseconds, where Catalyst Edit
