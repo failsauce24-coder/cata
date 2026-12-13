@@ -2599,6 +2599,13 @@ body.offline .side [data-needs-amp] .btn {
 	align-items: stretch;
 }
 
+/* A short screen cannot show the whole start sheet: the halves scroll, the header and the demo offer stay. */
+.startsheet .halves {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+}
+
 .halves.phone-first .usb-half .apply.big {
 	background: var(--panel-2);
 	border-color: var(--line);
