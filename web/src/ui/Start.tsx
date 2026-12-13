@@ -9,6 +9,7 @@ import { remote } from "../device.ts";
 import { useDialogFocus } from "./focus.ts";
 import { Icon } from "./Icon.tsx";
 import { canScan, JoinForm } from "./Pair.tsx";
+import { SourceLink } from "./SourceLink.tsx";
 import { connectOrRead, useUi } from "./store.ts";
 import { welcomeShowing } from "./Welcome.tsx";
 
@@ -265,9 +266,9 @@ export function Start() {
 						<button class="btn" type="button" onClick={() => openDemo(true)}>
 							{leftDemo ? "Back to the demo" : "Try a demo amp"}
 						</button>
-						<a class="linkbtn" href="https://github.com/tranhd95/cata" target="_blank" rel="noopener">
-							GitHub
-						</a>
+						<div class="startsource">
+							<SourceLink />
+						</div>
 					</div>
 				)}
 			</div>

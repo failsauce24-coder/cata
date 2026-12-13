@@ -13,6 +13,7 @@ import { Celebration, GuestNotice, PairButton, PairDialog } from "./Pair.tsx";
 import { PresetsButton, Sidebar } from "./Presets.tsx";
 import { Rail } from "./Rail.tsx";
 import { Readout } from "./Readout.tsx";
+import { SourceLink } from "./SourceLink.tsx";
 import { openStart, Start } from "./Start.tsx";
 import {
 	ask,
@@ -445,9 +446,7 @@ export function App() {
 						<button class="linkbtn" type="button" onClick={showWelcome}>
 							About and tips
 						</button>
-						<a class="linkbtn" href="https://github.com/tranhd95/cata" target="_blank" rel="noopener">
-							GitHub
-						</a>
+						<SourceLink size={18} />
 					</div>
 				</footer>
 			</div>

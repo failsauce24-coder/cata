@@ -2266,6 +2266,23 @@ body.offline .side [data-needs-amp] .btn {
 	gap: 12px;
 }
 
+.sourcelink {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px;
+	border-radius: 8px;
+	color: var(--muted);
+}
+
+.sourcelink svg {
+	fill: currentColor;
+}
+
+.sourcelink:hover {
+	color: var(--ink);
+}
+
 /* ---- Tooltip ---- */
 
 .tip {
@@ -2719,12 +2736,15 @@ body.offline .side [data-needs-amp] .btn {
 	height: 40px;
 }
 
-/* On a phone the sheet is tall: let the demo offer wrap, so that its button stays in view. */
-@media (max-width: 560px) {
-	.startfoot {
-		flex-wrap: wrap;
-	}
+/* The link to the source code: on its own line under the demo offer. */
+.startsource {
+	flex-basis: 100%;
+	display: flex;
+	justify-content: center;
+}
 
+/* On a phone the sheet is tall: keep the demo offer short, so that its button stays in view. */
+@media (max-width: 560px) {
 	.startfoot .long {
 		display: none;
 	}

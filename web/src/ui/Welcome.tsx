@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { remote } from "../device.ts";
 import { useDialogFocus } from "./focus.ts";
 import { Icon } from "./Icon.tsx";
+import { SOURCE_URL } from "./SourceLink.tsx";
 
 const SEEN_KEY = "cata.welcome.seen";
 
@@ -130,7 +131,7 @@ export function Welcome() {
 					</ul>
 					<p class="welcome-credit">
 						Version {__APP_VERSION__}. To report a problem or suggest an idea, go to{" "}
-						<a href="https://github.com/tranhd95/cata" target="_blank" rel="noopener" data-no-autofocus>
+						<a href={SOURCE_URL} target="_blank" rel="noopener" data-no-autofocus>
 							Cata on GitHub
 						</a>
 						.

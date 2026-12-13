@@ -147,9 +147,10 @@ vulnerability, see [Security](SECURITY.md).
 
 ## License
 
-Cata uses the [MIT License](LICENSE). The web page contains Preact and code adapted from the QR Code
-generator library by Project Nayuki, both under the MIT License. Their notices are in
-[web/public/third-party-notices.txt](web/public/third-party-notices.txt), which is also in the built page.
+Cata uses the [MIT License](LICENSE). The web page contains Preact, code adapted from the QR Code
+generator library by Project Nayuki, and the GitHub mark from Octicons, all under the MIT License. Their
+notices are in [web/public/third-party-notices.txt](web/public/third-party-notices.txt), which is also in
+the built page.
 
 Line 6, Catalyst and Catalyst Edit are trademarks of Yamaha Guitar Group, Inc. Cata uses these names
 only to identify the amp that it works with.
