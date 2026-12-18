@@ -366,6 +366,22 @@ export class Amp {
 		return this.#applied(ok, { global: { ...this.state.global, [name]: on } });
 	}
 
+	/** Set FS1 global assignment. Values are based on Catalyst 100 firmware 2.02 readbacks. */
+	setFootswitch1Assignment(value: number): Promise<boolean> {
+		return this.#exclusive(async () => {
+			if (!Number.isInteger(value) || value < 0 || value > 7) {
+				throw new RangeError("FS1 assignment must be an integer from 0 to 7");
+			}
+			const ok = await this.session.systemSet(22, value);
+			this.#touch();
+			if (ok) {
+				this.systemRaw.set(22, value);
+				this.#onChange?.(this);
+			}
+			return ok;
+		});
+	}
+
 	/**
 	 * Send the FS1 position mapping used by the original software:
 	 * off = Program Change 0; on = Control Change 30 with value 0.
