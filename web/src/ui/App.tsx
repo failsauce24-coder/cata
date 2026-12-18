@@ -26,6 +26,7 @@ import {
 	setSide,
 	setSideWidth,
 	setFootswitch1Assignment,
+	setFootswitch2Assignment,
 	sendFootswitch1Position,
 	undoLast,
 	untested,
@@ -118,6 +119,24 @@ function Footswitch1Test() {
 				<option value="5">Boost + Effect Bypass</option>
 				<option value="6">Boost + Reverb Bypass</option>
 				<option value="7">Tap Tempo</option>
+			</select>
+			<label class="fs1-label" for="fs2-assignment">FS2</label>
+			<select
+				id="fs2-assignment"
+				class="btn"
+				aria-label="FS2 assignment"
+				value={String(snap.systemSettings.setting23 ?? "")}
+				disabled={disabled || snap.systemSettings.setting23 === null}
+				onChange={(event) => void setFootswitch2Assignment(Number(event.currentTarget.value))}
+			>
+				<option value="0">Effect Bypass</option>
+				<option value="1">Boost Bypass</option>
+				<option value="2">Reverb Bypass</option>
+				<option value="3">Effect + Reverb Bypass</option>
+				<option value="4">Boost + Effect Bypass</option>
+				<option value="5">Boost + Reverb Bypass</option>
+				<option value="6">Tap Tempo</option>
+				<option value="7">Channel A/B Select</option>
 			</select>
 			<button class="btn" type="button" disabled={disabled} onClick={() => void sendFootswitch1Position(false)}>
 				Off · PC 0
