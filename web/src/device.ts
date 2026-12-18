@@ -31,8 +31,8 @@ export interface Snapshot {
 	presetIndex: number | null;
 	/** What the amp said it is; null until connected. */
 	info: AmpInfo | null;
-	/** Raw values of Catalyst system settings 22 and 23; their option codes are still being mapped. */
-	systemSettings: { setting22: number | null; setting23: number | null };
+	/** Raw values of Catalyst system settings used to diagnose footswitch assignments and Momentary mode. */
+	systemSettings: { setting22: number | null; setting23: number | null; setting24: number | null };
 	midi: { port: string | null; state: "idle" | "connecting" | "connected" | "lost"; message?: string };
 }
 
@@ -82,6 +82,7 @@ class Device {
 			systemSettings: {
 				setting22: this.#amp?.systemRaw.get(22) ?? null,
 				setting23: this.#amp?.systemRaw.get(23) ?? null,
+				setting24: this.#amp?.systemRaw.get(24) ?? null,
 			},
 			midi: this.#midi,
 		};
