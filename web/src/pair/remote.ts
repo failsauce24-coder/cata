@@ -183,9 +183,6 @@ export class RemoteDevice implements DeviceApi {
 	setFootswitch2Assignment(value: number): Promise<void> {
 		return this.#call("setFootswitch2Assignment", [value]);
 	}
-	sendFootswitch1Position(on: boolean): Promise<void> {
-		return this.#call("sendFootswitch1Position", [on]);
-	}
 	recall(index: number): Promise<void> {
 		return this.#call("recall", [index]);
 	}
