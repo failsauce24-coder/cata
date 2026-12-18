@@ -1,4 +1,5 @@
 import { TESTED } from "cata-core";
+import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { demo, openDemo } from "../demo.ts";
 import { remote } from "../device.ts";
