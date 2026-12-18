@@ -369,14 +369,23 @@ export class Amp {
 
 	/** Set FS1 global assignment. Values are based on Catalyst 100 firmware 2.02 readbacks. */
 	setFootswitch1Assignment(value: number): Promise<boolean> {
+		return this.#setFootswitchAssignment(22, value, "FS1");
+	}
+
+	/** Set FS2 global assignment. Values are based on Catalyst 100 firmware 2.02 readbacks. */
+	setFootswitch2Assignment(value: number): Promise<boolean> {
+		return this.#setFootswitchAssignment(23, value, "FS2");
+	}
+
+	async #setFootswitchAssignment(id: 22 | 23, value: number, label: string): Promise<boolean> {
 		return this.#exclusive(async () => {
 			if (!Number.isInteger(value) || value < 0 || value > 7) {
-				throw new RangeError("FS1 assignment must be an integer from 0 to 7");
+				throw new RangeError(`${label} assignment must be an integer from 0 to 7`);
 			}
-			const ok = await this.session.systemSet(22, value);
+			const ok = await this.session.systemSet(id, value);
 			this.#touch();
 			if (ok) {
-				this.systemRaw.set(22, value);
+				this.systemRaw.set(id, value);
 				this.#onChange?.(this);
 			}
 			return ok;
