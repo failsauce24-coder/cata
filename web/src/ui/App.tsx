@@ -97,7 +97,12 @@ function Footswitch1Test() {
 	const disabled = Boolean(working || reading);
 	return (
 		<div class="fs1-test" role="group" aria-label="FS1 MIDI test">
-			<span class="fs1-label">FS1 test</span>
+			<span
+				class="fs1-label"
+				title="Read-only Catalyst system-setting values. Setting 22 changed with the FS1 Channel A/B assignment; setting 23 is not yet identified."
+			>
+				FS1 test · G22 {snap.systemSettings.setting22 ?? "—"} · G23 {snap.systemSettings.setting23 ?? "—"}
+			</span>
 			<button class="btn" type="button" disabled={disabled} onClick={() => void sendFootswitch1Position(false)}>
 				Off · PC 0
 			</button>
