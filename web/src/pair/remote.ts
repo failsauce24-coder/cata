@@ -77,6 +77,7 @@ const EMPTY: Snapshot = {
 	presetNames: [],
 	presetIndex: null,
 	info: null,
+	systemSettings: { setting22: null, setting23: null },
 	midi: { port: null, state: "connecting" },
 };
 
