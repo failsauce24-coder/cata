@@ -355,6 +355,22 @@ export class Amp {
 	}
 
 	/**
+	 * Send the FS1 position mapping used by the original software:
+	 * off = Program Change 0; on = Control Change 30 with value 0.
+	 * Uses the configured MIDI channel (1-16).
+	 */
+	sendFootswitch1Position(on: boolean): Promise<void> {
+		return this.#exclusive(async () => {
+			const channel = this.#midiChannel - 1;
+			const message = on
+				? new Uint8Array([0xb0 | channel, 30, 0])
+				: new Uint8Array([0xc0 | channel, 0]);
+			await this.#transport.send(message);
+			this.#touch();
+		});
+	}
+
+	/**
 	 * Apply a whole sound: main controls first, then every advanced setting. Returns what could not be
 	 * applied, in words; an empty list means everything was confirmed.
 	 */
