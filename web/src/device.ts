@@ -157,11 +157,6 @@ class Device {
 		}
 	}
 
-	/** Send the experimental FS1 position mapping: off = PC 0; on = CC 30 value 0. */
-	async sendFootswitch1Position(on: boolean): Promise<void> {
-		await this.#need().sendFootswitch1Position(on);
-	}
-
 	/** Load a preset: 0 = Manual, 1-12 = 1A ... 6B. */
 	async recall(index: number): Promise<void> {
 		if (!(await this.#need().recall(index))) throw new Error("The amp did not confirm the preset change.");
