@@ -275,6 +275,7 @@ const CALLS: Record<string, Call> = {
 	setParam: (a) => device.setParam(a[0] as never, a[1] as never),
 	setSetting: (a) => device.setSetting(a[0] as never, String(a[1]), a[2] as never),
 	setFootswitch1Assignment: (a) => device.setFootswitch1Assignment(Number(a[0])),
+	setFootswitch2Assignment: (a) => device.setFootswitch2Assignment(Number(a[0])),
 	sendFootswitch1Position: (a) => device.sendFootswitch1Position(Boolean(a[0])),
 	recall: (a) => device.recall(Number(a[0])),
 	readSound: () => device.readSound(),
