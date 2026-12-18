@@ -367,7 +367,7 @@ export function Cards() {
 							<Knob k="global/Tempo" />
 							<div class="switch-stack">
 								<Toggle k="global/VolumePedalPost" />
-								<Toggle k="fxLoop" />
+								<Toggle k="fxLoop" defaultOn />
 							</div>
 						</div>
 					</div>
