@@ -1,7 +1,7 @@
 import { TESTED } from "cata-core";
 import { useEffect, useState } from "preact/hooks";
 import { demo, openDemo } from "../demo.ts";
-import { device, remote } from "../device.ts";
+import { remote } from "../device.ts";
 import { usePairHost } from "../pair/host.ts";
 import { Cards } from "./Cards.tsx";
 import { Chain } from "./Chain.tsx";
