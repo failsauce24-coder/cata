@@ -98,7 +98,7 @@ function Footswitch1Test() {
 	if (snap.midi.state !== "connected") return null;
 	const disabled = Boolean(working || reading);
 	return (
-		<div class="fs1-test" role="group" aria-label="FS1 MIDI test">
+		<div class="fs1-test" role="group" aria-label="Footswitch assignments and FS1 MIDI test">
 			<span class="fs1-label" title="FS1 uses global setting 22; FS2 uses global setting 23.">
 				FS1 G22 {snap.systemSettings.setting22 ?? "—"} · FS2 G23 {snap.systemSettings.setting23 ?? "—"} · G24? {snap.systemSettings.setting24 ?? "—"}
 			</span>
