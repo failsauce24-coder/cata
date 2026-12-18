@@ -135,6 +135,8 @@ export class Amp {
 	info: AmpInfo | null = null;
 	/** Every value as the amp stores it, by parameter id, from the last full read and later reports. */
 	readonly raw = new Map<number, number>();
+	/** Read-only system settings discovered while identifying Catalyst footswitch assignments. */
+	readonly systemRaw = new Map<number, number>();
 
 	readonly #onChange: ((amp: Amp) => void) | undefined;
 	readonly #onLost: (() => void) | undefined;
@@ -193,10 +195,20 @@ export class Amp {
 		this.presetNames = names;
 		this.presetName = await this.session.presetName();
 		this.presetIndex = await this.session.currentPreset();
+		// These system settings are read by Catalyst Edit alongside its other global settings.
+		// Capture 22 changed when FS1 was assigned Channel A/B Select; 23 is retained as an
+		// unidentified companion setting until its meaning is verified.
+		const systemRaw = new Map<number, number>();
+		for (const id of [22, 23]) {
+			const value = await this.session.systemGet(id);
+			if (value !== null) systemRaw.set(id, value);
+		}
 		// The expression-pedal assignments belong to a preset file, though the panel does not show them.
 		for (const id of expressionIds()) raw.set(id, await this.session.get(id));
 		this.raw.clear();
 		for (const [id, value] of raw) if (value !== null) this.raw.set(id, Number(value));
+		this.systemRaw.clear();
+		for (const [id, value] of systemRaw) this.systemRaw.set(id, value);
 		this.state = absorb(emptyState(), raw);
 		this.#touch();
 		this.#onChange?.(this);
