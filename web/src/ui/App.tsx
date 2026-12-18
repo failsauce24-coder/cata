@@ -98,9 +98,6 @@ function FootswitchAssignments() {
 	const disabled = Boolean(working || reading);
 	return (
 		<div class="footswitch-assignments" role="group" aria-label="Footswitch assignments">
-			<span class="fs1-label" title="FS1 uses global setting 22; FS2 uses global setting 23.">
-				FS1 G22 {snap.systemSettings.setting22 ?? "—"} · FS2 G23 {snap.systemSettings.setting23 ?? "—"}
-			</span>
 			<label class="fs1-label" for="fs1-assignment">FS1</label>
 			<select
 				id="fs1-assignment"
