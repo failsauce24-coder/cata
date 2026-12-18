@@ -9,10 +9,11 @@ import { type Key, savedValue, setValue, update, useUi, valueAt } from "./store.
 const checked = (value: unknown) => (value === undefined ? "mixed" : Boolean(value));
 
 /** An on/off switch. */
-export function Toggle({ k, label }: { k: Key; label?: string }) {
+export function Toggle({ k, label, defaultOn = false }: { k: Key; label?: string; defaultOn?: boolean }) {
 	const ui = useUi();
 	const { snap } = ui;
 	const value = valueAt(snap, k);
+	const shownValue = value ?? defaultOn;
 	return (
 		<button
 			class={`tog${savedValue(ui, k) === undefined ? "" : " changed"}`}
@@ -20,9 +21,9 @@ export function Toggle({ k, label }: { k: Key; label?: string }) {
 			role="switch"
 			data-key={k}
 			data-tip={tip(snap, k)}
-			aria-checked={checked(value)}
+			aria-checked={checked(shownValue)}
 			aria-label={fullLabel(snap, k)}
-			onClick={() => setValue(k, !value)}
+			onClick={() => setValue(k, !shownValue)}
 		>
 			<span class="tl">{label ?? spec(snap, k).label}</span>
 			<span class="track" aria-hidden="true">
