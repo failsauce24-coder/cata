@@ -1,7 +1,7 @@
 import { TESTED } from "cata-core";
 import { useEffect, useState } from "preact/hooks";
 import { demo, openDemo } from "../demo.ts";
-import { remote } from "../device.ts";
+import { device, remote } from "../device.ts";
 import { usePairHost } from "../pair/host.ts";
 import { Cards } from "./Cards.tsx";
 import { Chain } from "./Chain.tsx";
@@ -25,6 +25,7 @@ import {
 	SIDE_WIDTH,
 	setSide,
 	setSideWidth,
+	sendFootswitch1Position,
 	undoLast,
 	untested,
 	useUi,
@@ -86,6 +87,24 @@ function ThemeButton() {
 		>
 			<Icon name={dark ? "sun" : "moon"} size={16} />
 		</button>
+	);
+}
+
+/** Experimental FS1 position test: these labels send the requested PC/CC messages. */
+function Footswitch1Test() {
+	const { snap, working, reading } = useUi();
+	if (snap.midi.state !== "connected") return null;
+	const disabled = Boolean(working || reading);
+	return (
+		<div class="fs1-test" role="group" aria-label="FS1 MIDI test">
+			<span class="fs1-label">FS1 test</span>
+			<button class="btn" type="button" disabled={disabled} onClick={() => void sendFootswitch1Position(false)}>
+				Off · PC 0
+			</button>
+			<button class="btn" type="button" disabled={disabled} onClick={() => void sendFootswitch1Position(true)}>
+				On · CC 30 / 0
+			</button>
+		</div>
 	);
 }
 
@@ -365,6 +384,7 @@ export function App() {
 					</div>
 					<div class="top-right">
 						<UndoButton />
+						{connected && <Footswitch1Test />}
 						{connected && (
 							<span class="desk-tap">
 								<TapTempo compact />
