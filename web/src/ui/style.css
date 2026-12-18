@@ -459,8 +459,9 @@ body.side-open .workspace {
 	white-space: nowrap;
 }
 
-#fs1-assignment {
-	max-width: 190px;
+#fs1-assignment,
+#fs2-assignment {
+	max-width: 160px;
 }
 
 .logo {
@@ -3345,8 +3346,11 @@ body.offline .side [data-needs-amp] .btn {
 	}
 
 	.top-right {
-		flex: 0 0 auto;
+		flex: 1 1 auto;
+		min-width: 0;
+		max-width: 100%;
 		gap: 5px;
+		overflow-x: auto;
 	}
 
 	.logo {
