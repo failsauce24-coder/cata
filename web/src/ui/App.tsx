@@ -1,5 +1,4 @@
 import { TESTED } from "cata-core";
-import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { demo, openDemo } from "../demo.ts";
 import { remote } from "../device.ts";
@@ -96,34 +95,21 @@ function ThemeButton() {
 /** Experimental FS1 position test: these labels send the requested PC/CC messages. */
 function Footswitch1Test() {
 	const { snap, working, reading } = useUi();
-	const [midiTest, setMidiTest] = useState(false);
 	if (snap.midi.state !== "connected") return null;
 	const disabled = Boolean(working || reading);
-	const fs1Value = snap.systemSettings.setting22;
-	const selectFs1 = (event: JSX.TargetedEvent<HTMLSelectElement, Event>) => {
-		const value = event.currentTarget.value;
-		if (value === "midi-test") {
-			// The custom test mode is Cata-only; G22=0 remains the amp's native Channel A/B assignment.
-			setMidiTest(true);
-			if (fs1Value !== 0) void setFootswitch1Assignment(0);
-			return;
-		}
-		setMidiTest(false);
-		void setFootswitch1Assignment(Number(value));
-	};
 	return (
 		<div class="fs1-test" role="group" aria-label="Footswitch assignments and FS1 MIDI test">
 			<span class="fs1-label" title="FS1 uses global setting 22; FS2 uses global setting 23.">
-				FS1 G22 {fs1Value ?? "—"} · FS2 G23 {snap.systemSettings.setting23 ?? "—"}
+				FS1 G22 {snap.systemSettings.setting22 ?? "—"} · FS2 G23 {snap.systemSettings.setting23 ?? "—"}
 			</span>
 			<label class="fs1-label" for="fs1-assignment">FS1</label>
 			<select
 				id="fs1-assignment"
 				class="btn"
 				aria-label="FS1 assignment"
-				value={midiTest ? "midi-test" : String(fs1Value ?? "")}
-				disabled={disabled || fs1Value === null}
-				onChange={selectFs1}
+				value={String(snap.systemSettings.setting22 ?? "")}
+				disabled={disabled || snap.systemSettings.setting22 === null}
+				onChange={(event) => void setFootswitch1Assignment(Number(event.currentTarget.value))}
 			>
 				<option value="0">Channel A/B Select</option>
 				<option value="1">Effect Bypass</option>
@@ -133,7 +119,6 @@ function Footswitch1Test() {
 				<option value="5">Boost + Effect Bypass</option>
 				<option value="6">Boost + Reverb Bypass</option>
 				<option value="7">Tap Tempo</option>
-				<option value="midi-test">MIDI Test (Cata only, G22 = 0)</option>
 			</select>
 			<label class="fs1-label" for="fs2-assignment">FS2</label>
 			<select
@@ -153,16 +138,12 @@ function Footswitch1Test() {
 				<option value="6">Tap Tempo</option>
 				<option value="7">Channel A/B Select</option>
 			</select>
-			{midiTest && (
-				<>
-					<button class="btn" type="button" disabled={disabled} onClick={() => void sendFootswitch1Position(false)}>
-						Off · PC 0
-					</button>
-					<button class="btn" type="button" disabled={disabled} onClick={() => void sendFootswitch1Position(true)}>
-						On · CC 30 / 0
-					</button>
-				</>
-			)}
+			<button class="btn" type="button" disabled={disabled} onClick={() => void sendFootswitch1Position(false)}>
+				Off · PC 0
+			</button>
+			<button class="btn" type="button" disabled={disabled} onClick={() => void sendFootswitch1Position(true)}>
+				On · CC 30 / 0
+			</button>
 		</div>
 	);
 }
