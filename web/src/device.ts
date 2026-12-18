@@ -143,6 +143,13 @@ class Device {
 		if (!ok) throw new Error(`The amp did not confirm ${name}.`);
 	}
 
+	/** Set FS1 global assignment using the values mapped on Catalyst 100 firmware 2.02. */
+	async setFootswitch1Assignment(value: number): Promise<void> {
+		if (!(await this.#need().setFootswitch1Assignment(value))) {
+			throw new Error("The amp did not confirm the FS1 assignment.");
+		}
+	}
+
 	/** Send the experimental FS1 position mapping: off = PC 0; on = CC 30 value 0. */
 	async sendFootswitch1Position(on: boolean): Promise<void> {
 		await this.#need().sendFootswitch1Position(on);
