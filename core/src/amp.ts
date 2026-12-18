@@ -197,10 +197,8 @@ export class Amp {
 		this.presetIndex = await this.session.currentPreset();
 		// These system settings are read-only diagnostics for the Catalyst footswitch controls.
 		// 22 = FS1 assignment and 23 = FS2 assignment, established through firmware 2.02 readbacks.
-		// 24 is probed as a possible adjacent global setting for the Momentary option; its meaning
-		// remains unverified and it is never written by this application.
 		const systemRaw = new Map<number, number>();
-		for (const id of [22, 23, 24]) {
+		for (const id of [22, 23]) {
 			const value = await this.session.systemGet(id);
 			if (value !== null) systemRaw.set(id, value);
 		}
