@@ -25,6 +25,7 @@ import {
 	SIDE_WIDTH,
 	setSide,
 	setSideWidth,
+	setFootswitch1Assignment,
 	sendFootswitch1Position,
 	undoLast,
 	untested,
@@ -97,12 +98,27 @@ function Footswitch1Test() {
 	const disabled = Boolean(working || reading);
 	return (
 		<div class="fs1-test" role="group" aria-label="FS1 MIDI test">
-			<span
-				class="fs1-label"
-				title="Read-only Catalyst system-setting values. Setting 22 changed with the FS1 Channel A/B assignment; setting 23 is not yet identified."
-			>
-				FS1 test · G22 {snap.systemSettings.setting22 ?? "—"} · G23 {snap.systemSettings.setting23 ?? "—"}
+			<span class="fs1-label" title="FS1 uses global setting 22; FS2 uses global setting 23.">
+				FS1 G22 {snap.systemSettings.setting22 ?? "—"} · FS2 G23 {snap.systemSettings.setting23 ?? "—"}
 			</span>
+			<label class="fs1-label" for="fs1-assignment">FS1</label>
+			<select
+				id="fs1-assignment"
+				class="btn"
+				aria-label="FS1 assignment"
+				value={String(snap.systemSettings.setting22 ?? "")}
+				disabled={disabled || snap.systemSettings.setting22 === null}
+				onChange={(event) => void setFootswitch1Assignment(Number(event.currentTarget.value))}
+			>
+				<option value="0">Channel A/B Select</option>
+				<option value="1">Effect Bypass</option>
+				<option value="2">Boost Bypass</option>
+				<option value="3">Reverb Bypass</option>
+				<option value="4">Effect + Reverb Bypass</option>
+				<option value="5">Boost + Effect Bypass</option>
+				<option value="6">Boost + Reverb Bypass</option>
+				<option value="7">Tap Tempo</option>
+			</select>
 			<button class="btn" type="button" disabled={disabled} onClick={() => void sendFootswitch1Position(false)}>
 				Off · PC 0
 			</button>
