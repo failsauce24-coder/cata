@@ -99,7 +99,7 @@ function Footswitch1Test() {
 	return (
 		<div class="fs1-test" role="group" aria-label="FS1 MIDI test">
 			<span class="fs1-label" title="FS1 uses global setting 22; FS2 uses global setting 23.">
-				FS1 G22 {snap.systemSettings.setting22 ?? "—"} · FS2 G23 {snap.systemSettings.setting23 ?? "—"}
+				FS1 G22 {snap.systemSettings.setting22 ?? "—"} · FS2 G23 {snap.systemSettings.setting23 ?? "—"} · G24? {snap.systemSettings.setting24 ?? "—"}
 			</span>
 			<label class="fs1-label" for="fs1-assignment">FS1</label>
 			<select
