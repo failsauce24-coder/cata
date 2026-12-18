@@ -27,7 +27,6 @@ import {
 	setSideWidth,
 	setFootswitch1Assignment,
 	setFootswitch2Assignment,
-	sendFootswitch1Position,
 	undoLast,
 	untested,
 	useUi,
@@ -92,13 +91,13 @@ function ThemeButton() {
 	);
 }
 
-/** Experimental FS1 position test: these labels send the requested PC/CC messages. */
-function Footswitch1Test() {
+/** Controls the native FS1 and FS2 assignments. */
+function FootswitchAssignments() {
 	const { snap, working, reading } = useUi();
 	if (snap.midi.state !== "connected") return null;
 	const disabled = Boolean(working || reading);
 	return (
-		<div class="fs1-test" role="group" aria-label="Footswitch assignments and FS1 MIDI test">
+		<div class="footswitch-assignments" role="group" aria-label="Footswitch assignments">
 			<span class="fs1-label" title="FS1 uses global setting 22; FS2 uses global setting 23.">
 				FS1 G22 {snap.systemSettings.setting22 ?? "—"} · FS2 G23 {snap.systemSettings.setting23 ?? "—"}
 			</span>
@@ -138,12 +137,6 @@ function Footswitch1Test() {
 				<option value="6">Tap Tempo</option>
 				<option value="7">Channel A/B Select</option>
 			</select>
-			<button class="btn" type="button" disabled={disabled} onClick={() => void sendFootswitch1Position(false)}>
-				Off · PC 0
-			</button>
-			<button class="btn" type="button" disabled={disabled} onClick={() => void sendFootswitch1Position(true)}>
-				On · CC 30 / 0
-			</button>
 		</div>
 	);
 }
@@ -424,7 +417,7 @@ export function App() {
 					</div>
 					<div class="top-right">
 						<UndoButton />
-						{connected && <Footswitch1Test />}
+						{connected && <FootswitchAssignments />}
 						{connected && (
 							<span class="desk-tap">
 								<TapTempo compact />
