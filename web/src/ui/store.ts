@@ -518,6 +518,14 @@ export async function connectOrRead(id?: string): Promise<void> {
 	});
 }
 
+/** Set FS1 assignment using the firmware 2.02 values mapped from the original editor. */
+export async function setFootswitch1Assignment(value: number): Promise<void> {
+	await attempt(async () => {
+		await device.setFootswitch1Assignment(value);
+		toast("FS1 assignment updated.");
+	});
+}
+
 /** Send one of the experimental FS1 MIDI positions. */
 export async function sendFootswitch1Position(on: boolean): Promise<void> {
 	await attempt(() => device.sendFootswitch1Position(on));
