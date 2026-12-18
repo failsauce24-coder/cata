@@ -111,12 +111,12 @@ function FootswitchAssignments() {
 				onChange={(event) => void setFootswitch1Assignment(Number(event.currentTarget.value))}
 			>
 				<option value="0">Channel A/B Select</option>
-				<option value="1">Effect Bypass</option>
+				<option value="1">Effect 1 Bypass</option>
 				<option value="2">Boost Bypass</option>
-				<option value="3">Reverb Bypass</option>
-				<option value="4">Effect + Reverb Bypass</option>
-				<option value="5">Boost + Effect Bypass</option>
-				<option value="6">Boost + Reverb Bypass</option>
+				<option value="3">Effect 2 Bypass</option>
+				<option value="4">Effect 1 + Effect 2 Bypass</option>
+				<option value="5">Boost + Effect 1 Bypass</option>
+				<option value="6">Boost + Effect 2 Bypass</option>
 				<option value="7">Tap Tempo</option>
 			</select>
 			<label class="fs1-label" for="fs2-assignment">FS2</label>
@@ -128,12 +128,12 @@ function FootswitchAssignments() {
 				disabled={disabled || snap.systemSettings.setting23 === null}
 				onChange={(event) => void setFootswitch2Assignment(Number(event.currentTarget.value))}
 			>
-				<option value="0">Effect Bypass</option>
+				<option value="0">Effect 1 Bypass</option>
 				<option value="1">Boost Bypass</option>
-				<option value="2">Reverb Bypass</option>
-				<option value="3">Effect + Reverb Bypass</option>
-				<option value="4">Boost + Effect Bypass</option>
-				<option value="5">Boost + Reverb Bypass</option>
+				<option value="2">Effect 2 Bypass</option>
+				<option value="3">Effect 1 + Effect 2 Bypass</option>
+				<option value="4">Boost + Effect 1 Bypass</option>
+				<option value="5">Boost + Effect 2 Bypass</option>
 				<option value="6">Tap Tempo</option>
 				<option value="7">Channel A/B Select</option>
 			</select>
