@@ -534,11 +534,6 @@ export async function setFootswitch2Assignment(value: number): Promise<void> {
 	});
 }
 
-/** Send one of the experimental FS1 MIDI positions. */
-export async function sendFootswitch1Position(on: boolean): Promise<void> {
-	await attempt(() => device.sendFootswitch1Position(on));
-}
-
 /** Let go of the amp, so that another editor (Catalyst Edit) can have it. */
 export async function disconnect(): Promise<void> {
 	clearUndo();
