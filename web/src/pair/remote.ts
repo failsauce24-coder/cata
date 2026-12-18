@@ -177,6 +177,9 @@ export class RemoteDevice implements DeviceApi {
 	setSetting(where: Section, name: string, value: number | boolean): Promise<void> {
 		return this.#call("setSetting", [where, name, value]);
 	}
+	setFootswitch1Assignment(value: number): Promise<void> {
+		return this.#call("setFootswitch1Assignment", [value]);
+	}
 	sendFootswitch1Position(on: boolean): Promise<void> {
 		return this.#call("sendFootswitch1Position", [on]);
 	}
