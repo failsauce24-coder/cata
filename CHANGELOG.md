@@ -1,3 +1,9 @@
+# Changes made on my fork
+Added fs1 and fs2 mapping
+Changed fx loop toggle to default to on (visual change only)
+
+
+
 # Changelog
 
 This file records the important changes to Cata. The format follows
