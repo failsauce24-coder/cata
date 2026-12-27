@@ -23,10 +23,10 @@ import {
 	dismissToast,
 	isNarrow,
 	SIDE_WIDTH,
-	setSide,
-	setSideWidth,
 	setFootswitch1Assignment,
 	setFootswitch2Assignment,
+	setSide,
+	setSideWidth,
 	undoLast,
 	untested,
 	useUi,
@@ -98,7 +98,9 @@ function FootswitchAssignments() {
 	const disabled = Boolean(working || reading);
 	return (
 		<div class="footswitch-assignments" role="group" aria-label="Footswitch assignments">
-			<label class="fs1-label" for="fs1-assignment">FS1</label>
+			<label class="fs1-label" for="fs1-assignment">
+				FS1
+			</label>
 			<select
 				id="fs1-assignment"
 				class="btn"
@@ -116,7 +118,9 @@ function FootswitchAssignments() {
 				<option value="6">Boost + Effect 2 Bypass</option>
 				<option value="7">Tap Tempo</option>
 			</select>
-			<label class="fs1-label" for="fs2-assignment">FS2</label>
+			<label class="fs1-label" for="fs2-assignment">
+				FS2
+			</label>
 			<select
 				id="fs2-assignment"
 				class="btn"

@@ -390,7 +390,6 @@ export class Amp {
 		});
 	}
 
-
 	/**
 	 * Apply a whole sound: main controls first, then every advanced setting. Returns what could not be
 	 * applied, in words; an empty list means everything was confirmed.
